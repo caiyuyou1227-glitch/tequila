@@ -97,6 +97,7 @@ More than a to-do list, Focus is a flexible planning space that brings tasks, pr
 - **Flexible Task Visibility** — Hide tasks when they are not immediately relevant, without permanently deleting them.
 - **Subtask Management** — Break parent tasks into smaller steps and add subtasks quickly, making complex tasks easier to organize and manage.
 - **Daily Task Export** — Export task lists for convenient reference and a clearer record of your plans.
+- **Time Slot Ordering** — Timed tasks appear by ascending start time, followed by untimed tasks; saved order breaks ties and keeps untimed tasks arranged.
 
 **Plan with purpose. Break work into steps. Keep every part connected.**
 
