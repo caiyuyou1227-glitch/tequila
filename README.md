@@ -20,7 +20,13 @@ A native macOS productivity workspace built with Swift, SwiftUI, and AppKit.
 ![Language](https://img.shields.io/badge/LANGUAGE-Swift-E9E7E0?style=flat-square&labelColor=202421)
 
 </div>
+# Tequila
 
+A quiet, native macOS workspace built with Swift and SwiftUI—uniting focus tasks, timers, calendar, unified mail, notes, and customizable interface controls.
+
+- **Website:** https://caiyuyou1227-glitch.github.io/tequila/
+- **Latest Release (.dmg):** https://github.com/caiyuyou1227-glitch/tequila/releases/latest
+- **Demo Video:** https://www.youtube.com/watch?v=Plah28XUPFI
 ---
 
 ## 00 / THE IDEA
