@@ -6,221 +6,305 @@
   <title>TEQUILA — A Workspace, Designed Around You</title>
   <style>
     :root {
-      --bg: #0c0d0c;
-      --surface: #141613;
-      --border: #252924;
+      --bg: #0b0c0b;
+      --surface: #121411;
+      --line: rgba(236, 234, 226, 0.11);
+      --line-strong: rgba(236, 234, 226, 0.2);
       --text: #eceae2;
-      --muted: #a6a49b;
-      --accent: #b3be9f;
+      --muted: #9e9c93;
+      --accent: #b4bf9e;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background: radial-gradient(circle at 50% -10%, #1c201b 0%, var(--bg) 55%);
+      background:
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(180, 191, 158, 0.08), transparent 70%),
+        var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      line-height: 1.65;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 960px; margin: 0 auto; padding: 88px 24px 112px; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 96px 24px 120px;
+    }
 
     /* Hero */
-    .hero { margin-bottom: 72px; }
-    .tag {
-      display: inline-block;
+    .hero {
+      padding-bottom: 72px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 72px;
+    }
+
+    .eyebrow {
       font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--accent);
-      border: 1px solid var(--border);
-      background: rgba(20, 22, 19, 0.7);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-    h1 {
-      font-size: clamp(42px, 7vw, 64px);
       letter-spacing: 0.18em;
-      font-weight: 600;
-      line-height: 1.08;
-      margin-bottom: 16px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: block;
     }
+
+    h1 {
+      font-size: clamp(44px, 7.5vw, 68px);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
     .subtitle {
-      font-size: 21px;
-      color: #cbc8be;
-      max-width: 640px;
-      margin-bottom: 34px;
+      font-size: clamp(18px, 2.4vw, 22px);
       font-weight: 400;
+      color: #d0cdc3;
+      max-width: 620px;
+      margin-bottom: 36px;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
     .btn-primary {
       background: var(--text);
       color: var(--bg);
       text-decoration: none;
       padding: 13px 24px;
-      border-radius: 10px;
+      border-radius: 999px;
+      font-size: 14px;
       font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      letter-spacing: 0.01em;
     }
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+
     .btn-secondary {
-      border: 1px solid var(--border);
-      background: var(--surface);
       color: var(--text);
       text-decoration: none;
       padding: 13px 20px;
-      border-radius: 10px;
-      font-size: 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text);
     }
 
     /* Video */
+    .video-wrap {
+      margin-bottom: 96px;
+    }
+
     .video-box {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 88px;
-      background: var(--surface);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-
-    /* Philosophy strip */
-    .thesis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin-bottom: 92px;
-    }
-    .thesis-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
     }
-    .thesis-card .num {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: var(--accent);
+
+    .video-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Editorial Thesis */
+    .thesis {
+      padding-bottom: 96px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 96px;
+    }
+
+    .thesis-lead {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 400;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+      max-width: 760px;
+      margin-bottom: 44px;
+    }
+
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+
+    .thesis-item h3 {
+      font-size: 15px;
+      font-weight: 600;
       margin-bottom: 8px;
-      display: block;
+      color: var(--text);
     }
-    .thesis-card h3 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
-    .thesis-card p { font-size: 14px; color: var(--muted); }
 
-    /* Section headings */
-    .section-head { margin-bottom: 32px; }
-    .section-head .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: block;
+    .thesis-item p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
     }
-    h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
 
-    /* Featured showcases */
-    .feature-item { margin-bottom: 68px; }
-    .feature-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    /* Section Header */
+    .sec-header {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    /* Core Modules */
+    .core-list {
+      margin-bottom: 96px;
+    }
+
+    .core-entry {
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .core-entry:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .core-top {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
       align-items: baseline;
-      gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 24px;
     }
-    .feature-meta h3 { font-size: 18px; font-weight: 600; }
-    .feature-meta p { font-size: 14px; color: var(--muted); max-width: 640px; }
+
+    .core-top h3 {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .core-top p {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
     .shot {
       width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      border: 1px solid var(--line);
       display: block;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      background: var(--surface);
     }
 
-    /* Compact modules */
-    .compact-grid {
+    /* Supporting Modules */
+    .suite-section {
+      padding-bottom: 96px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 96px;
+    }
+
+    .suite-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 20px;
-      margin-bottom: 92px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
     }
-    .compact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-    }
-    .compact-card img {
+
+    .suite-item img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: contain;
-      background: #0e100d;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
       margin-bottom: 14px;
       display: block;
     }
-    .compact-card h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
-    .compact-card p { font-size: 13.5px; color: var(--muted); }
 
-    /* Install strip */
+    .suite-item h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .suite-item p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Install */
+    .install-section {
+      margin-bottom: 96px;
+    }
+
     .install-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 16px;
-      margin-bottom: 92px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 20px;
     }
-    .install-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .install-card span {
+
+    .install-item span {
       display: block;
-      font-size: 13px;
-      color: var(--accent);
+      font-size: 12.5px;
+      color: var(--muted);
       margin-bottom: 10px;
-      font-weight: 500;
     }
-    .install-card img {
+
+    .install-item img {
       width: 100%;
       height: 176px;
       object-fit: contain;
-      background: #0e100d;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
       display: block;
     }
 
     /* Footer */
     .footer {
-      border-top: 1px solid var(--border);
       padding-top: 32px;
+      border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
     }
-    .footer a { color: var(--text); text-decoration: none; }
+
+    .footer a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    @media (max-width: 680px) {
+      .core-top {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="tag">NATIVE macOS · SWIFT &amp; SWIFTUI</div>
+      <span class="eyebrow">Native macOS · Swift &amp; SwiftUI</span>
       <h1>TEQUILA</h1>
-      <p class="subtitle">Plan with intention. Track with clarity. Work your way.</p>
+      <p class="subtitle">A quiet, adaptable workspace built where interface craft meets personal execution.</p>
       <div class="actions">
         <a class="btn-primary" href="https://github.com/caiyuyou1227-glitch/tequila/releases/latest">Download for macOS (.dmg)</a>
         <a class="btn-secondary" href="https://github.com/caiyuyou1227-glitch/tequila">GitHub Repository</a>
@@ -228,106 +312,115 @@
       </div>
     </header>
 
-    <div class="video-box">
-      <iframe src="https://www.youtube.com/embed/Plah28XUPFI" title="Tequila Demo" allowfullscreen></iframe>
+    <div class="video-wrap">
+      <div class="video-box">
+        <iframe src="https://www.youtube.com/embed/Plah28XUPFI" title="Tequila Demo" allowfullscreen></iframe>
+      </div>
     </div>
 
     <section class="thesis">
-      <div class="thesis-card">
-        <span class="num">01 / ARCHITECTURE</span>
-        <h3>One Calm Surface</h3>
-        <p>Brings tasks, focus sessions, schedules, unified mail, and research notes into one native macOS workspace.</p>
-      </div>
-      <div class="thesis-card">
-        <span class="num">02 / CRAFT</span>
-        <h3>Designed Around You</h3>
-        <p>Customizable palettes, typography, backgrounds, and movable top-right widgets built for personal rhythm.</p>
-      </div>
-      <div class="thesis-card">
-        <span class="num">03 / CLARITY</span>
-        <h3>Intentional Execution</h3>
-        <p>Separates ongoing task progress from fixed dates while keeping deadlines, routines, and time logs visible.</p>
+      <span class="eyebrow">Design &amp; Code Rationale</span>
+      <p class="thesis-lead">
+        Most productivity tools fragment attention across disconnected apps or rigid calendar grids. Tequila treats a personal workspace as an evolving system—uniting structure, visual calm, and native code.
+      </p>
+      <div class="thesis-grid">
+        <div class="thesis-item">
+          <h3>Continuity Over Fragmentation</h3>
+          <p>Tasks, timed sessions, schedules, email, and research notes live inside one coherent native macOS environment.</p>
+        </div>
+        <div class="thesis-item">
+          <h3>Pace Separated From Dates</h3>
+          <p>Ongoing focus items track real progress and subtasks without forcing every priority onto a fixed day.</p>
+        </div>
+        <div class="thesis-item">
+          <h3>Expressive Restraint</h3>
+          <p>Customizable palettes, typography, backgrounds, and movable widgets adapt to the user without visual noise.</p>
+        </div>
       </div>
     </section>
 
-    <div class="section-head">
-      <span class="eyebrow">Core Highlights</span>
-      <h2>Designed for Daily Depth</h2>
-    </div>
+    <section class="core-list">
+      <div class="sec-header">
+        <span class="eyebrow">Selected Interfaces</span>
+        <h2>Core Architecture</h2>
+      </div>
 
-    <div class="feature-item">
-      <div class="feature-meta">
-        <h3>Focus</h3>
-        <p>Subtasks, recurring weekdays, and deadline counters—keeping steady progress decoupled from rigid calendar dates.</p>
+      <div class="core-entry">
+        <div class="core-top">
+          <h3>01 · Focus</h3>
+          <p>Structured around subtasks, recurring weekdays, and deadline counters so daily momentum stays visible without calendar pressure.</p>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/focus.png" alt="Focus Module" />
       </div>
-      <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/focus.png" alt="Focus Module" />
-    </div>
 
-    <div class="feature-item">
-      <div class="feature-meta">
-        <h3>Calendar</h3>
-        <p>Clean monthly schedule views with visual highlights and exportable layouts built for quick scanning.</p>
+      <div class="core-entry">
+        <div class="core-top">
+          <h3>02 · Calendar</h3>
+          <p>Monthly scheduling with color highlights and exportable views designed for clear temporal overview.</p>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/calendar.png" alt="Calendar Module" />
       </div>
-      <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/calendar.png" alt="Calendar Module" />
-    </div>
 
-    <div class="feature-item">
-      <div class="feature-meta">
-        <h3>Settings</h3>
-        <p>Tune colors, typography, backgrounds, and draggable workspace widgets so the interface adapts to your mood.</p>
+      <div class="core-entry">
+        <div class="core-top">
+          <h3>03 · Settings</h3>
+          <p>Direct control over themes, type, backgrounds, and draggable top-right workspace widgets.</p>
+        </div>
+        <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/settings.png" alt="Settings Module" />
       </div>
-      <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/settings.png" alt="Settings Module" />
-    </div>
+    </section>
 
-    <div class="section-head">
-      <span class="eyebrow">Complete Suite</span>
-      <h2>More Modules in Tequila</h2>
-    </div>
+    <section class="suite-section">
+      <div class="sec-header">
+        <span class="eyebrow">Supporting Modules</span>
+        <h2>Complete Workflow</h2>
+      </div>
+      <div class="suite-grid">
+        <div class="suite-item">
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/timer.png" alt="Timer Module" />
+          <h3>Timer</h3>
+          <p>Count-up and countdown sessions organized by custom project folders.</p>
+        </div>
+        <div class="suite-item">
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/mail.png" alt="Mail Module" />
+          <h3>Mail</h3>
+          <p>Multi-account inbox across Gmail, Outlook, iCloud, Proton, Yahoo, 163, and QQ.</p>
+        </div>
+        <div class="suite-item">
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/logs.png" alt="Logs Module" />
+          <h3>Logs</h3>
+          <p>Notes and research combining prose, visual assets, and structured tables.</p>
+        </div>
+      </div>
+    </section>
 
-    <div class="compact-grid">
-      <div class="compact-card">
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/timer.png" alt="Timer Module" />
-        <h3>Timer</h3>
-        <p>Count-up and countdown sessions organized across custom project folders.</p>
+    <section class="install-section">
+      <div class="sec-header">
+        <span class="eyebrow">Installation</span>
+        <h2>Getting Started on macOS</h2>
       </div>
-      <div class="compact-card">
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/mail.png" alt="Mail Module" />
-        <h3>Mail</h3>
-        <p>Unified multi-account inbox supporting Gmail, Outlook, iCloud, Proton, Yahoo, 163, and QQ.</p>
+      <div class="install-grid">
+        <div class="install-item">
+          <span>01 · Download .dmg</span>
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-1-download.png" alt="Step 1" />
+        </div>
+        <div class="install-item">
+          <span>02 · Drag to Applications</span>
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-2-drag.png" alt="Step 2" />
+        </div>
+        <div class="install-item">
+          <span>03 · Click Done</span>
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-3-warning.png" alt="Step 3" />
+        </div>
+        <div class="install-item">
+          <span>04 · Open Anyway</span>
+          <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-4-open-anyway.png" alt="Step 4" />
+        </div>
       </div>
-      <div class="compact-card">
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/logs.png" alt="Logs Module" />
-        <h3>Logs</h3>
-        <p>Structured notes and research combining text, images, and tables in one place.</p>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <span class="eyebrow">Getting Started</span>
-      <h2>How to Install on macOS</h2>
-    </div>
-
-    <div class="install-grid">
-      <div class="install-card">
-        <span>1. Download .dmg</span>
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-1-download.png" alt="Step 1" />
-      </div>
-      <div class="install-card">
-        <span>2. Drag to Applications</span>
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-2-drag.png" alt="Step 2" />
-      </div>
-      <div class="install-card">
-        <span>3. Click Done</span>
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-3-warning.png" alt="Step 3" />
-      </div>
-      <div class="install-card">
-        <span>4. Open Anyway</span>
-        <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-4-open-anyway.png" alt="Step 4" />
-      </div>
-    </div>
+    </section>
 
     <footer class="footer">
-      <div>Built by an independent student creator · Tequila</div>
+      <div>Independent student project · Tequila</div>
       <div>
         <a href="https://github.com/caiyuyou1227-glitch/tequila/releases">Releases</a> ·
         <a href="https://github.com/caiyuyou1227-glitch/tequila/issues">Report Issue</a>
