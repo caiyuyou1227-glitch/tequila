@@ -464,6 +464,9 @@ Explore the interface, core modules, and product experience in the walkthrough b
 3. Open the disk image and drag the application into your Applications folder.
 4. Launch Tequila and personalize the workspace in Settings.
 
+| 1. Download `.dmg` | 2. Drag to Applications | 3. Click Done on Warning | 4. Open Anyway in Settings |
+| :---: | :---: | :---: | :---: |
+| ![Download](screenshots/install-1-download.png) | ![Drag](screenshots/install-2-drag.png) | ![Warning](screenshots/install-3-warning.png) | ![Open Anyway](screenshots/install-4-open-anyway.png) |
 If macOS displays a security warning, verify the source and understand the implications before proceeding. Do not bypass security protections unless you trust the application.
 
 ### Build from source
