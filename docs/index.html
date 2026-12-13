@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEQUILA — A Workspace, Designed Around You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0e0f0e;
+      color: #e9e7e0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 72px 24px 96px; }
+    .tag {
+      display: inline-block; font-size: 12px; letter-spacing: 0.14em;
+      color: #a8b19a; border: 1px solid #2b2e29; padding: 4px 10px;
+      border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { font-size: 48px; letter-spacing: 0.16em; font-weight: 600; margin-bottom: 12px; }
+    .subtitle { font-size: 20px; color: #b8b6ae; margin-bottom: 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+    .btn-primary {
+      background: #e9e7e0; color: #0e0f0e; text-decoration: none;
+      padding: 14px 24px; border-radius: 10px; font-weight: 600;
+    }
+    .btn-secondary {
+      border: 1px solid #353832; color: #e9e7e0; text-decoration: none;
+      padding: 14px 20px; border-radius: 10px;
+    }
+    .video-box {
+      position: relative; padding-bottom: 56.25%; height: 0; border-radius: 14px;
+      overflow: hidden; border: 1px solid #232622; margin-bottom: 64px; background: #151714;
+    }
+    .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    h2 { font-size: 24px; margin-bottom: 20px; color: #f3f1eb; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-bottom: 64px;
+    }
+    .card { background: #151714; border: 1px solid #232622; border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; color: #a8b19a; }
+    .card p { font-size: 14px; color: #c2c0b8; }
+    .shot { width: 100%; border-radius: 12px; border: 1px solid #232622; margin-bottom: 20px; }
+    .footer {
+      border-top: 1px solid #232622; padding-top: 32px; display: flex;
+      flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #9e9c94;
+    }
+    .footer a { color: #e9e7e0; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tag">NATIVE macOS · SWIFT &amp; SWIFTUI</div>
+    <h1>TEQUILA</h1>
+    <p class="subtitle">Plan with intention. Track with clarity. Work your way.</p>
+    <div class="actions">
+      <a class="btn-primary" href="https://github.com/caiyuyou1227-glitch/tequila/releases/latest">Download for macOS (.dmg)</a>
+      <a class="btn-secondary" href="https://github.com/caiyuyou1227-glitch/tequila">GitHub Repo</a>
+      <a class="btn-secondary" href="https://github.com/caiyuyou1227-glitch/tequila/discussions">Feedback &amp; Ideas</a>
+    </div>
+    <div class="video-box">
+      <iframe src="https://www.youtube.com/embed/Plah28XUPFI" title="Tequila Demo" allowfullscreen></iframe>
+    </div>
+    <h2>Six Modules, One Workspace</h2>
+    <div class="grid">
+      <div class="card"><h3>01 · FOCUS</h3><p>Tasks, subtasks, date-independent progress, recurring weekdays, and deadline counters.</p></div>
+      <div class="card"><h3>02 · TIMER</h3><p>Count-up and countdown sessions organized across custom project folders.</p></div>
+      <div class="card"><h3>03 · CALENDAR</h3><p>Visual schedule customization with exportable monthly calendar views.</p></div>
+      <div class="card"><h3>04 · MAIL</h3><p>Unified multi-account inbox including Gmail, Outlook, iCloud, Proton, Yahoo, 163, and QQ.</p></div>
+      <div class="card"><h3>05 · SETTINGS</h3><p>Personalize backgrounds, colors, typography, and draggable top-right workspace widgets.</p></div>
+      <div class="card"><h3>06 · LOGS</h3><p>Structured notes and research combining text, images, and tables.</p></div>
+    </div>
+    <h2>Workspace Preview</h2>
+    <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/focus.png" alt="Focus Module" />
+    <img class="shot" src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/calendar.png" alt="Calendar Module" />
+    <div class="footer">
+      <div>Built by an independent student creator · Tequila</div>
+      <div>
+        <a href="https://github.com/caiyuyou1227-glitch/tequila/releases">Releases</a> ·
+        <a href="https://github.com/caiyuyou1227-glitch/tequila/issues">Report Issue</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
