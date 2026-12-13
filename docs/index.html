@@ -10,46 +10,67 @@
       background: #0e0f0e;
       color: #e9e7e0;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 72px 24px 96px; }
+    .container { max-width: 920px; margin: 0 auto; padding: 80px 24px 104px; }
     .tag {
-      display: inline-block; font-size: 12px; letter-spacing: 0.14em;
-      color: #a8b19a; border: 1px solid #2b2e29; padding: 4px 10px;
-      border-radius: 999px; margin-bottom: 20px;
+      display: inline-block; font-size: 11px; letter-spacing: 0.16em;
+      color: #a8b19a; border: 1px solid #2b2e29; padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 22px;
     }
-    h1 { font-size: 48px; letter-spacing: 0.16em; font-weight: 600; margin-bottom: 12px; }
-    .subtitle { font-size: 20px; color: #b8b6ae; margin-bottom: 32px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 56px; }
+    h1 { font-size: 52px; letter-spacing: 0.18em; font-weight: 600; margin-bottom: 14px; }
+    .subtitle { font-size: 20px; color: #b8b6ae; margin-bottom: 34px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
     .btn-primary {
       background: #e9e7e0; color: #0e0f0e; text-decoration: none;
-      padding: 14px 24px; border-radius: 10px; font-weight: 600;
+      padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 15px;
     }
     .btn-secondary {
       border: 1px solid #353832; color: #e9e7e0; text-decoration: none;
-      padding: 14px 20px; border-radius: 10px;
+      padding: 13px 20px; border-radius: 10px; font-size: 15px;
     }
     .video-box {
       position: relative; padding-bottom: 56.25%; height: 0; border-radius: 14px;
-      overflow: hidden; border: 1px solid #232622; margin-bottom: 64px; background: #151714;
+      overflow: hidden; border: 1px solid #232622; margin-bottom: 76px; background: #151714;
     }
     .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-    h2 { font-size: 24px; margin-bottom: 24px; color: #f3f1eb; }
-    .module-block { margin-bottom: 48px; }
-    .module-block h3 { font-size: 16px; color: #a8b19a; margin-bottom: 6px; }
-    .module-block p { font-size: 14px; color: #c2c0b8; margin-bottom: 14px; }
+    h2 { font-size: 24px; font-weight: 600; margin-bottom: 28px; color: #f3f1eb; letter-spacing: -0.01em; }
+    .module-block { margin-bottom: 56px; }
+    .module-block h3 { font-size: 15px; letter-spacing: 0.08em; color: #a8b19a; margin-bottom: 6px; }
+    .module-block p { font-size: 15px; color: #c2c0b8; margin-bottom: 16px; }
     .shot { width: 100%; border-radius: 12px; border: 1px solid #232622; display: block; }
-    .install-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px; margin-bottom: 64px;
+
+    /* 等高横向排列安装步骤图，不拉伸也不留大块空黑框 */
+    .install-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+      margin-bottom: 76px;
     }
-    .install-card {
-      background: #151714; border: 1px solid #232622; border-radius: 12px; padding: 12px;
+    .install-step {
+      flex: 1 1 180px;
+      min-width: 170px;
     }
-    .install-card span {
-      display: block; font-size: 13px; color: #a8b19a; margin-bottom: 8px; font-weight: 600;
+    .install-step span {
+      display: block;
+      font-size: 13px;
+      color: #a8b19a;
+      margin-bottom: 8px;
+      font-weight: 500;
     }
-    .install-card img { width: 100%; border-radius: 8px; }
+    .install-step img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      background: #151714;
+      border: 1px solid #232622;
+      border-radius: 10px;
+      padding: 8px;
+      display: block;
+    }
+
     .footer {
       border-top: 1px solid #232622; padding-top: 32px; display: flex;
       flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #9e9c94;
@@ -112,20 +133,20 @@
     </div>
 
     <h2>How to Install on macOS</h2>
-    <div class="install-grid">
-      <div class="install-card">
+    <div class="install-row">
+      <div class="install-step">
         <span>1. Download .dmg</span>
         <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-1-download.png" alt="Step 1" />
       </div>
-      <div class="install-card">
+      <div class="install-step">
         <span>2. Drag to Applications</span>
         <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-2-drag.png" alt="Step 2" />
       </div>
-      <div class="install-card">
+      <div class="install-step">
         <span>3. Click Done</span>
         <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-3-warning.png" alt="Step 3" />
       </div>
-      <div class="install-card">
+      <div class="install-step">
         <span>4. Open Anyway</span>
         <img src="https://raw.githubusercontent.com/caiyuyou1227-glitch/tequila/main/screenshots/install-4-open-anyway.png" alt="Step 4" />
       </div>
